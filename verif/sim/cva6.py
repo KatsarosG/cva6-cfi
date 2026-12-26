@@ -892,11 +892,11 @@ def load_config(args, cwd):
       args.isa  = "rv64gc_zba_zbb_zbs_zbc_zbkb"
     elif base == "cv32a60x":
       args.mabi = "ilp32"
-      args.isa  = "rv32imc_zba_zbb_zbs_zbc"
+      args.isa  = args.isa or "rv32imc_zba_zbb_zbs_zbc"
       args.priv  = "m"
     elif base == "cv32a65x":
       args.mabi = "ilp32"
-      args.isa  = "rv32imc_zba_zbb_zbs_zbc"
+      args.isa  = args.isa or "rv32imc_zba_zbb_zbs_zbc"
       args.priv  = "m"
     elif base == "cv64a6_mmu":
       args.mabi = "lp64"
@@ -977,7 +977,7 @@ def check_cc_version():
 
   cc_path = get_env_var("RISCV_CC")
   cc_version = run_cmd(f"{cc_path} --version")
-  cc_version_string = cc_version.split("\n")[0].split(" ")[2]
+  cc_version_string = cc_version.split("\n")[0].split(" ")[-1]
   cc_version_number = re.split(r'\D+', cc_version_string)
 
   logging.info(f"GCC Version: {cc_version_string}")
