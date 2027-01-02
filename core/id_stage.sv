@@ -275,7 +275,16 @@ module id_stage #(
       assign instruction_rvc[i] = fetch_entry_i[i].instruction;
       assign is_compressed_rvc[i] = 1'b0;
       assign stall_instr_fetch[i] = 1'b0;
+      assign is_macro_instr[i] = 1'b0;
+      assign is_zcmt_instr[i] = 1'b0;
     end
+    // Without C: no Zcmp/Zcmt expansion and no compressed request to CV-X-IF
+    assign is_last_macro_instr = 1'b0;
+    assign is_double_rd_macro_instr = 1'b0;
+    assign jump_address = '0;
+    assign dcache_req_ports_o = '0;
+    assign compressed_valid_o = 1'b0;
+    assign compressed_req_o = '0;
   end
 
   // ---------------------------------------------------------
